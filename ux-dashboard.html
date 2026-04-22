@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX 대시보드 — 디자인팀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #f4f4f2;
+  --bg2:     #ffffff;
+  --bg3:     #eeede9;
+  --bg4:     #e8e7e2;
+  --border:  rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --t1: #111111;
+  --t2: #3a3a3a;
+  --t3: #717171;
+  --t4: #a8a8a8;
+  --red:          #c0302a;
+  --red-bg:       #fef2f1;
+  --red-border:   #f5c0be;
+  --amber:        #9a5a0a;
+  --amber-bg:     #fef8ee;
+  --amber-border: #f5d99a;
+  --blue:         #1d4ed8;
+  --blue-bg:      #eff4ff;
+  --blue-border:  #bfcff9;
+  --green:        #166534;
+  --green-bg:     #f0faf5;
+  --green-border: #a7d9be;
+  --thome: #8a5c2a;
+  --minix: #1d4ed8;
+  --bar-strong: #1d4ed8;
+  --bar-mid:    #6b93f5;
+  --bar-light:  #c5d5fb;
+  --bar-red:    #f5c0be;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--t2); font-family: 'Pretendard', -apple-system, sans-serif; font-size: 14px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+.topnav { position: sticky; top: 0; z-index: 100; background: rgba(244,244,242,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border2); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 54px; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: var(--t1); }
+.brand em { font-style: normal; font-weight: 400; color: var(--t4); margin-left: 5px; font-size: 12px; }
+.nav-center { display: flex; gap: 2px; }
+.nav-btn { padding: 6px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; border: 1px solid transparent; cursor: pointer; transition: all 0.12s; background: transparent; color: var(--t3); font-family: 'Pretendard', sans-serif; }
+.nav-btn:hover { color: var(--t1); background: var(--bg3); }
+.nav-btn.active-thome { background: rgba(138,92,42,0.08); border-color: rgba(138,92,42,0.22); color: var(--thome); font-weight: 600; }
+.nav-btn.active-minix { background: rgba(29,78,216,0.07); border-color: rgba(29,78,216,0.2); color: var(--minix); font-weight: 600; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.month-select { background: var(--bg2); border: 1px solid var(--border2); color: var(--t2); padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; font-family: 'Pretendard', sans-serif; cursor: pointer; outline: none; }
+.upload-btn { padding: 5px 13px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--t1); border: none; color: #fff; cursor: pointer; transition: opacity 0.12s; font-family: 'Pretendard', sans-serif; display: flex; align-items: center; gap: 5px; }
+.upload-btn:hover { opacity: 0.8; }
+
+/* LAYOUT */
+.page { display: none; padding: 32px; max-width: 1200px; margin: 0 auto; }
+.page.active { display: block; animation: fadeUp 0.18s ease; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+/* BRAND HEADER */
+.brand-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border2); }
+.brand-info { display: flex; align-items: center; gap: 14px; }
+.brand-accent { width: 4px; height: 36px; border-radius: 2px; }
+.brand-name { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+.brand-url { font-size: 11px; font-weight: 400; color: var(--t4); margin-top: 3px; }
+.header-meta { display: flex; align-items: center; gap: 8px; }
+.period-tag { font-size: 11px; font-weight: 500; color: var(--t3); background: var(--bg3); border: 1px solid var(--border2); padding: 4px 10px; border-radius: 4px; }
+.data-status { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 4px; }
+.data-status.live  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.data-status.empty { background: var(--bg3); color: var(--t4); border: 1px solid var(--border2); }
+
+/* SECTION */
+.sec { margin-bottom: 32px; }
+.sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--t4); text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border2); }
+
+/* INSIGHT */
+.insight-banner { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+.insight-header { padding: 14px 20px; border-bottom: 1px solid var(--border2); display: flex; justify-content: space-between; align-items: center; background: var(--bg3); }
+.insight-header-title { font-size: 12px; font-weight: 700; color: var(--t1); letter-spacing: -0.01em; }
+.insight-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.icell { padding: 20px 22px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.icell:nth-child(2n) { border-right: none; }
+.icell:nth-last-child(-n+2) { border-bottom: none; }
+.itag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-bottom: 10px; letter-spacing: 0.02em; }
+.itag-danger  { background: var(--red-bg);   border: 1px solid var(--red-border);   color: var(--red); }
+.itag-warn    { background: var(--amber-bg);  border: 1px solid var(--amber-border); color: var(--amber); }
+.itag-info    { background: var(--blue-bg);   border: 1px solid var(--blue-border);  color: var(--blue); }
+.itag-neutral { background: var(--bg3); border: 1px solid var(--border2); color: var(--t3); }
+.ititle { font-size: 14px; font-weight: 700; color: var(--t1); margin-bottom: 8px; line-height: 1.4; letter-spacing: -0.025em; }
+.ibody  { font-size: 12px; font-weight: 400; color: var(--t3); line-height: 1.85; }
+.ibody strong { font-weight: 600; color: var(--t2); }
+
+/* ACTION */
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ac { border-radius: 10px; padding: 16px 18px; border: 1px solid transparent; }
+.ac.p1 { background: var(--red-bg);   border-color: var(--red-border); }
+.ac.p2 { background: var(--amber-bg); border-color: var(--amber-border); }
+.ac.p3 { background: var(--blue-bg);  border-color: var(--blue-border); }
+.ac.p4 { background: var(--bg3); border-color: var(--border2); }
+.ac-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px; }
+.ac.p1 .ac-badge { color: var(--red); }
+.ac.p2 .ac-badge { color: var(--amber); }
+.ac.p3 .ac-badge { color: var(--blue); }
+.ac.p4 .ac-badge { color: var(--t3); }
+.ac-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; letter-spacing: -0.02em; }
+.ac.p1 .ac-title { color: var(--red); }
+.ac.p2 .ac-title { color: var(--amber); }
+.ac.p3 .ac-title { color: var(--blue); }
+.ac.p4 .ac-title { color: var(--t1); }
+.ac-items { list-style: none; }
+.ac-items li { font-size: 12px; font-weight: 400; line-height: 1.75; padding-left: 12px; position: relative; color: var(--t3); }
+.ac-items li::before { content: "–"; position: absolute; left: 0; opacity: 0.4; }
+
+/* KPI */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.kpi { background: var(--bg2); border: 1px solid var(--border2); border-radius: 10px; padding: 14px 16px; }
+.kpi-label { font-size: 11px; font-weight: 500; color: var(--t4); margin-bottom: 8px; line-height: 1.4; }
+.kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.05em; color: var(--t1); line-height: 1.1; }
+.kpi-value.accent-red   { color: var(--red); }
+.kpi-value.accent-amber { color: var(--amber); }
+.kpi-value.accent-blue  { color: var(--blue); }
+.kpi-value.accent-thome { color: var(--thome); }
+.kpi-value.accent-minix { color: var(--minix); }
+.kpi-value.sm { font-size: 16px; padding-top: 5px; }
+.kpi-delta { font-size: 11px; font-weight: 500; margin-top: 6px; }
+.up { color: var(--green); } .dn { color: var(--red); } .nt { color: var(--t4); }
+
+/* CARD */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.card { background: var(--bg2); border: 1px solid var(--border2); border-radius: 10px; padding: 18px 20px; }
+.card-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t4); margin-bottom: 4px; }
+.card-title   { font-size: 15px; font-weight: 700; color: var(--t1); margin-bottom: 3px; letter-spacing: -0.025em; }
+.card-hint    { font-size: 11px; font-weight: 400; color: var(--t4); margin-bottom: 16px; }
+
+/* NOTICE */
+.notice { border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: 11px; font-weight: 500; line-height: 1.6; margin-top: 12px; }
+.nd { background: var(--red-bg);   border-left: 3px solid var(--red);   color: var(--red); }
+.nw { background: var(--amber-bg); border-left: 3px solid var(--amber); color: var(--amber); }
+.ni { background: var(--blue-bg);  border-left: 3px solid var(--blue);  color: var(--blue); }
+.nn { background: var(--bg3);      border-left: 3px solid var(--border2); color: var(--t3); }
+
+/* FUNNEL */
+.funnel-wrap { display: flex; flex-direction: column; gap: 7px; }
+.funnel-row  { display: flex; align-items: center; gap: 10px; }
+.f-label { font-size: 11px; font-weight: 500; color: var(--t3); width: 68px; flex-shrink: 0; }
+.f-track { flex: 1; background: var(--bg3); border-radius: 3px; height: 22px; overflow: hidden; }
+.f-bar   { height: 100%; border-radius: 3px; display: flex; align-items: center; padding: 0 9px; }
+.f-num   { font-size: 11px; font-weight: 700; }
+.f-right { width: 58px; text-align: right; font-size: 11px; font-weight: 600; flex-shrink: 0; color: var(--t3); }
+
+/* BAR */
+.bar-row   { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.bar-label { font-size: 11px; font-weight: 500; color: var(--t3); width: 80px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { flex: 1; background: var(--bg3); border-radius: 3px; height: 20px; overflow: hidden; }
+.bar-fill  { height: 100%; border-radius: 3px; display: flex; align-items: center; padding-left: 8px; }
+.bar-val   { font-size: 10px; font-weight: 700; }
+
+/* TREND */
+.trend-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.t-day   { font-size: 10px; font-weight: 500; color: var(--t4); width: 30px; flex-shrink: 0; }
+.t-track { flex: 1; height: 18px; }
+.t-bar   { height: 18px; border-radius: 3px; display: flex; align-items: center; padding-left: 7px; }
+.t-val   { font-size: 10px; font-weight: 700; }
+
+/* INLINE ROWS */
+.ch-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.ch-row:last-child { border-bottom: none; }
+.ch-name { font-size: 12px; font-weight: 500; color: var(--t2); display: flex; align-items: center; gap: 7px; }
+.dot     { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.ch-r    { display: flex; gap: 10px; align-items: center; }
+.ch-main { font-size: 12px; font-weight: 700; color: var(--t1); }
+.ch-sub  { font-size: 11px; font-weight: 400; color: var(--t4); }
+.badge   { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+.bw { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+.bo { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
+.bi { background: var(--blue-bg);  border: 1px solid var(--blue-border);  color: var(--blue); }
+
+.pr-row  { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.pr-row:last-child { border-bottom: none; }
+.pr-name { font-size: 12px; font-weight: 400; color: var(--t2); flex: 1; padding-right: 8px; }
+.pr-val  { font-size: 12px; font-weight: 700; color: var(--t1); white-space: nowrap; }
+.pr-tag  { font-size: 9px; font-weight: 700; background: var(--blue-bg); border: 1px solid var(--blue-border); color: var(--blue); padding: 1px 5px; border-radius: 3px; margin-left: 5px; vertical-align: middle; }
+
+.kw-row  { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.kw-row:last-child { border-bottom: none; }
+.kw-rank { font-size: 10px; font-weight: 700; color: var(--t4); width: 16px; }
+.kw-name { font-size: 12px; font-weight: 400; color: var(--t2); flex: 1; padding: 0 8px; }
+.kw-val  { font-size: 12px; font-weight: 700; color: var(--t1); }
+
+.vis-bar    { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 10px 0 7px; }
+.vis-legend { display: flex; gap: 14px; }
+.vis-leg    { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 400; color: var(--t3); }
+.vis-dot    { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.big-n      { font-size: 24px; font-weight: 700; letter-spacing: -0.04em; color: var(--t1); line-height: 1.1; }
+.big-s      { font-size: 11px; font-weight: 400; color: var(--t4); margin-top: 2px; }
+
+.divider { height: 1px; background: var(--border2); margin: 32px 0; }
+
+.missing-box { border: 1px dashed var(--border2); border-radius: 8px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 110px; text-align: center; background: var(--bg3); }
+.missing-title { font-size: 12px; font-weight: 600; color: var(--t3); }
+.missing-body  { font-size: 11px; font-weight: 400; color: var(--t4); line-height: 1.6; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.32); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--bg2); border: 1px solid var(--border2); border-radius: 14px; padding: 28px; width: 480px; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--t1); margin-bottom: 6px; letter-spacing: -0.03em; }
+.modal-sub   { font-size: 12px; font-weight: 400; color: var(--t3); margin-bottom: 22px; line-height: 1.75; }
+.modal-field { margin-bottom: 14px; }
+.modal-field label { font-size: 11px; font-weight: 600; color: var(--t3); display: block; margin-bottom: 5px; letter-spacing: 0.02em; text-transform: uppercase; }
+.modal-field select, .modal-field input { width: 100%; background: var(--bg3); border: 1px solid var(--border2); color: var(--t2); padding: 8px 12px; border-radius: 7px; font-size: 13px; font-family: 'Pretendard', sans-serif; font-weight: 400; outline: none; }
+.modal-field input[type="file"] { padding: 7px; cursor: pointer; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 22px; }
+.btn { padding: 8px 18px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; font-family: 'Pretendard', sans-serif; transition: all 0.12s; }
+.btn-ghost   { background: var(--bg3); color: var(--t3); border: 1px solid var(--border2); }
+.btn-ghost:hover { color: var(--t1); }
+.btn-primary { background: var(--t1); color: #fff; }
+.btn-primary:hover { opacity: 0.82; }
+
+/* HISTORY */
+.history-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.history-table th { text-align: left; padding: 8px 12px; color: var(--t4); font-weight: 700; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--border2); }
+.history-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--t3); font-weight: 400; }
+.history-table tr:last-child td { border-bottom: none; }
+.history-table tr:hover td { background: var(--bg3); }
+.history-table td:first-child { font-weight: 600; color: var(--t2); }
+.status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--t1); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; z-index: 300; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">UX Dashboard <em>Design Team</em></div>
+  <div class="nav-center">
+    <button class="nav-btn active-thome" onclick="switchBrand('thome')">톰 · thome.kr</button>
+    <button class="nav-btn" onclick="switchBrand('minix')">미닉스 · minix.life</button>
+  </div>
+  <div class="nav-right">
+    <select class="month-select" id="monthSelect" onchange="switchMonth()"></select>
+    <button class="upload-btn" onclick="openModal()">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2v9M4 6l4-4 4 4"/><path d="M2 13h12"/></svg>
+      데이터 업로드
+    </button>
+  </div>
+</nav>
+
+<!-- ══ 톰 페이지 ══ -->
+<div class="page active" id="page-thome">
+  <div class="brand-header">
+    <div class="brand-info">
+      <div class="brand-accent" style="background:var(--thome);"></div>
+      <div><div class="brand-name" style="color:var(--thome);">톰</div><div class="brand-url">thome.kr</div></div>
+    </div>
+    <div class="header-meta">
+      <div class="period-tag" id="thome-period-tag">월을 선택하세요</div>
+      <div class="data-status empty" id="thome-data-status">데이터 없음</div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">Summary & Insight</div>
+    <div class="insight-banner">
+      <div class="insight-header"><span class="insight-header-title">지금 우리 쇼핑몰에서 벌어지고 있는 일</span><span style="font-size:11px;font-weight:400;color:var(--t4);">데이터 업로드 시 자동 갱신</span></div>
+      <div style="padding:40px 24px;text-align:center;background:var(--bg3);border-radius:0 0 12px 12px;">
+        <div style="font-size:13px;font-weight:600;color:var(--t3);margin-bottom:8px;">데이터가 없어서 인사이트를 생성할 수 없어요</div>
+        <div style="font-size:12px;font-weight:400;color:var(--t4);line-height:1.7;">카페24 + GA 데이터를 업로드하면<br>톰 자사몰 고유의 신호를 자동으로 분석해 드려요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">디자인 액션 아이템</div>
+    <div class="action-grid">
+      <div class="ac p1"><div class="ac-badge">P1 — 즉시 · 상세페이지 이탈 개선</div><div class="ac-title">상품 상세 페이지 전면 재검토</div><ul class="ac-items"><li>스크롤 없이 보이는 첫 화면에 가격·핵심 혜택·구매 버튼이 모두 보이는지 확인</li><li>제품 사진 — 실사용 맥락(사용 전·후) 중심으로 교체, 썸네일 첫 장 개선</li><li>리뷰를 페이지 하단에서 구매 버튼 근처로 올리기</li><li>"이 제품이 나한테 맞는지" 판단을 돕는 비교표·사양 요약 추가</li></ul></div>
+      <div class="ac p1"><div class="ac-badge">P1 — 즉시 · 광고 첫 화면 정합성</div><div class="ac-title">광고 클릭 후 첫 화면 점검</div><ul class="ac-items"><li>광고에서 보여준 이미지·문구가 들어온 페이지에도 그대로 있는지 확인</li><li>첫 화면에서 3초 안에 "뭘 파는 페이지인지" 알 수 있도록 헤더·비주얼 재정비</li><li>구매 버튼이 스크롤 없이 보이는 위치에 있는지 확인</li></ul></div>
+      <div class="ac p2"><div class="ac-badge">P2 — 이번 분기 · 재구매 고객</div><div class="ac-title">마이페이지에 소모품 재주문 기능 추가</div><ul class="ac-items"><li>마이페이지에 "내 제품 — 필터 교체 권장 시기 D-30" 배너 추가</li><li>최근 구매한 소모품 목록에서 1-click 재주문 버튼 배치</li><li>정기구독 선택지 UI 설계 (배송 주기 선택 → 할인 혜택 표시)</li></ul></div>
+      <div class="ac p2"><div class="ac-badge">P2 — 이번 분기 · 인플루언서 캠페인</div><div class="ac-title">인플루언서 전용 페이지 공통 틀 만들기</div><ul class="ac-items"><li>이름·영상·혜택 코드만 바꾸면 새 페이지가 만들어지는 템플릿 설계</li><li>공통 요소 확정 — 인플루언서 소개 / 혜택 배너 / 구매 버튼 위치</li><li>신규 캠페인 셋업 시간 현재 대비 절반 이하 목표</li></ul></div>
+      <div class="ac p3"><div class="ac-badge">P3 — 다음 분기 · 신규 방문자</div><div class="ac-title">처음 온 방문자 상품 발견 경로 개선</div><ul class="ac-items"><li>홈 화면 — "어떤 제품이 나한테 맞을까?" 제품 추천 진입점 추가</li><li>카테고리 필터 UX 개선 — 용도·호환 기준으로 재구성</li><li>신규 방문자 대상 첫 구매 혜택을 진입 즉시 눈에 띄게 노출</li></ul></div>
+      <div class="ac p4"><div class="ac-badge">P4 — 운영 개선 · CS 반복 문의</div><div class="ac-title">자주 묻는 내용을 상품 페이지 안에서 해결</div><ul class="ac-items"><li>반복 문의 1~3위 항목을 상품 상세 페이지 내 FAQ 섹션으로 편입</li><li>FAQ 검색 기능 추가 — 텍스트 나열 → 검색+카테고리 탭 구조로 개편</li></ul></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec"><div class="sec-label">데이터 — 카페24</div>
+    <div class="kpi-grid" style="margin-bottom:10px;">
+      <div class="kpi"><div class="kpi-label">구매 전환율</div><div class="kpi-value accent-thome" id="thome-cvr">—</div><div class="kpi-delta nt" id="thome-cvr-d">데이터 없음</div></div>
+      <div class="kpi"><div class="kpi-label">최대 이탈 구간</div><div class="kpi-value accent-red sm" id="thome-dropout">—</div><div class="kpi-delta nt" id="thome-dropout-d">데이터 없음</div></div>
+      <div class="kpi"><div class="kpi-label">상세페이지 이탈률</div><div class="kpi-value accent-red" id="thome-detail-exit">—</div><div class="kpi-delta nt" id="thome-detail-exit-d">데이터 없음</div></div>
+      <div class="kpi"><div class="kpi-label">주문 이탈률</div><div class="kpi-value accent-amber" id="thome-order-exit">—</div><div class="kpi-delta nt" id="thome-order-exit-d">데이터 없음</div></div>
+      <div class="kpi"><div class="kpi-label">구매까지 걸리는 시간</div><div class="kpi-value" id="thome-time">—</div><div class="kpi-delta nt" id="thome-time-d">데이터 없음</div></div>
+    </div>
+    <div class="row2" style="margin-bottom:10px;">
+      <div class="card"><div class="card-eyebrow">구매 전환 퍼널</div><div class="card-title">단계별 이탈 현황</div><div class="card-hint">카페24 전환 분석 · 전체 채널 · 명 기준</div><div id="thome-funnel"><div class="missing-box"><div class="missing-title">데이터 미업로드</div><div class="missing-body">카페24 › 쇼핑몰 분석 › 전환 분석<br>CSV 업로드 후 자동 표시</div></div></div></div>
+      <div class="card"><div class="card-eyebrow">고객 구조</div><div class="card-title">방문·구매 신규 vs 재방문</div><div class="card-hint">카페24 고객 비교</div><div id="thome-customer"><div class="missing-box"><div class="missing-title">데이터 미업로드</div><div class="missing-body">카페24 › 고객 분석<br>CSV 업로드 후 자동 표시</div></div></div></div>
+    </div>
+    <div class="row2">
+      <div class="card"><div class="card-eyebrow">페이지 분석</div><div class="card-title">페이지별 이탈률 & 체류시간</div><div class="card-hint">GA 페이지 및 화면 보고서</div><div class="missing-box"><div class="missing-title">데이터 미연동</div><div class="missing-body">GA › 페이지 및 화면 보고서 내보내기 후 업로드</div></div></div>
+      <div class="card"><div class="card-eyebrow">UTM 분석</div><div class="card-title">채널별 매출 현황</div><div class="card-hint">카페24 UTM 요약</div><div id="thome-utm"><div class="missing-box"><div class="missing-title">데이터 미업로드</div><div class="missing-body">카페24 › 마케팅 › UTM 분석</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">데이터 — Google Analytics</div>
+    <div class="row3">
+      <div class="card"><div class="card-eyebrow">유입 분석</div><div class="card-title">채널별 세션 수</div><div class="card-hint">GA 기본 채널 그룹</div><div class="missing-box" style="min-height:80px;"><div class="missing-body">GA 보고서 개요 CSV 업로드</div></div></div>
+      <div class="card"><div class="card-eyebrow">행동 분석</div><div class="card-title">주요 이벤트 흐름</div><div class="card-hint">방문→구매 단계별 발생 횟수</div><div class="missing-box" style="min-height:80px;"><div class="missing-body">GA 이벤트 보고서 CSV 업로드</div></div></div>
+      <div class="card"><div class="card-eyebrow">수익 분석</div><div class="card-title">구매 상품 Top 10</div><div class="card-hint">GA 전자상거래 · 건수 기준</div><div class="missing-box" style="min-height:80px;"><div class="missing-body">GA 수익화 보고서 CSV 업로드</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">업로드 기록</div>
+    <div class="card"><div id="thome-history"><div class="missing-box" style="min-height:56px;"><div class="missing-body">아직 업로드된 데이터가 없어요</div></div></div></div>
+  </div>
+</div>
+
+<!-- ══ 미닉스 페이지 ══ -->
+<div class="page" id="page-minix">
+  <div class="brand-header">
+    <div class="brand-info">
+      <div class="brand-accent" style="background:var(--minix);"></div>
+      <div><div class="brand-name" style="color:var(--minix);">미닉스</div><div class="brand-url">minix.life</div></div>
+    </div>
+    <div class="header-meta">
+      <div class="period-tag" id="minix-period-tag">2026년 4월 · 카페24 7일 + GA 28일</div>
+      <div class="data-status live" id="minix-data-status">실데이터 반영</div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">Summary & Insight</div>
+    <div class="insight-banner">
+      <div class="insight-header"><span class="insight-header-title">지금 우리 쇼핑몰에서 벌어지고 있는 일</span><span style="font-size:11px;font-weight:400;color:var(--t4);">카페24 7일 + GA 28일 기준</span></div>
+      <div class="insight-grid">
+        <div class="icell">
+          <span class="itag itag-danger">구조 이상 · 카페24 데이터</span>
+          <div class="ititle">장바구니보다 결제 시작이 3.8배 많아요 — 이건 정상이 아니에요</div>
+          <div class="ibody">일반적인 쇼핑몰은 장바구니 → 결제 순서로 움직여요. 그런데 미닉스는 장바구니 접속이 <strong>1,228회인데 주문서 작성은 4,660회</strong>예요. 장바구니를 건너뛰는 경로가 주력으로 보이는데, 이게 의도된 플로우인지 아닌지 현재 파악이 안 되는 상태예요. 장바구니 페이지가 실제로 어떤 역할을 하고 있는지 먼저 확인이 필요해요.</div>
+        </div>
+        <div class="icell">
+          <span class="itag itag-warn">수익 손실 · GA + 카페24 데이터</span>
+          <div class="ititle">소모품 재구매가 매출의 핵심인데, 재구매를 돕는 화면이 없어요</div>
+          <div class="ibody">28일간 구매 건수 1~7위가 전부 필터·부속품이에요. 본체를 이미 가진 고객들이 소모품을 사러 반복적으로 돌아오는 구조인데, <strong>마이페이지에 "내 제품", "교체 주기", "빠른 재주문" 같은 개념이 없어요.</strong> 고객이 매번 검색해서 찾아야 사는 구조라 불필요한 이탈이 생기고 있을 가능성이 높아요.</div>
+        </div>
+        <div class="icell">
+          <span class="itag itag-info">유입 품질 격차 · GA 데이터</span>
+          <div class="ititle">가장 많이 들어오는 채널이 가장 안 사는 채널이에요</div>
+          <div class="ibody">배너 광고(Display)는 세션 수 153,225으로 압도적 1위지만, 같은 기간 직접 접속(45,445)이나 자연 검색(62,004)으로 들어온 사람들이 훨씬 더 오래 남고 구매까지 가요. <strong>두 채널의 랜딩 경험이 지금 거의 동일하게 설계</strong>되어 있을 가능성이 높아요. 광고 클릭 후 들어오는 사람과 검색 후 들어오는 사람은 목적이 다른데, 같은 화면을 보여주고 있는 거예요.</div>
+        </div>
+        <div class="icell">
+          <span class="itag itag-neutral">수치 이상 · GA 이벤트 데이터</span>
+          <div class="ititle">로그인이 구매보다 많아요 — 결제 전 로그인 강요가 의심돼요</div>
+          <div class="ibody">GA 이벤트 기준으로 <strong>login 이벤트(13,830)가 purchase(8,479)보다 63% 많아요.</strong> 구매하려는 사람 중 상당수가 결제 직전에 로그인을 요구받고, 그 과정에서 이탈하고 있을 가능성이 있어요. 게스트 결제 옵션이 있는지, 로그인 요구 시점이 적절한지 확인이 필요해요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">디자인 액션 아이템</div>
+    <div class="action-grid">
+      <div class="ac p1"><div class="ac-badge">P1 — 즉시 · 인사이트 ① 장바구니 구조 이상</div><div class="ac-title">장바구니 플로우 진단 — 왜 안 쓰이는지 먼저 파악</div><ul class="ac-items"><li>장바구니 추가(add_to_cart) 버튼이 상품 상세에 얼마나 눈에 띄게 배치되어 있는지 확인</li><li>"바로 구매" 버튼이 장바구니 담기보다 강조되어 있는지 확인 — 의도치 않은 우회 유도 여부</li><li>장바구니 페이지 진입 후 이탈 원인 분석 (배송비 노출 시점, 로그인 요구 여부, 폼 복잡도)</li><li>장바구니 역할을 "저장"으로 쓸지, "결제 전 최종 확인"으로 쓸지 플로우 방향 정의 필요</li></ul></div>
+      <div class="ac p1"><div class="ac-badge">P1 — 즉시 · 인사이트 ④ 로그인 이탈</div><div class="ac-title">결제 전 로그인 요구 시점 검토</div><ul class="ac-items"><li>현재 로그인 요구가 어느 단계에서 발생하는지 플로우 매핑 (장바구니 진입 시? 결제 시작 시?)</li><li>게스트 결제 옵션 존재 여부 확인 — 없다면 추가 검토</li><li>로그인 화면 자체의 UX 점검 — 소셜 로그인(카카오) 버튼 위치 및 크기</li></ul></div>
+      <div class="ac p2"><div class="ac-badge">P2 — 이번 분기 · 인사이트 ② 소모품 재구매</div><div class="ac-title">마이페이지에 "내 제품 관리" 허브 신설</div><ul class="ac-items"><li>구매한 제품 목록 + 소모품 교체 권장 시기를 마이페이지 상단에 노출</li><li>소모품 상세 페이지에 "이 제품을 쓰는 고객이 함께 구매한 소모품" 섹션 추가</li><li>1-click 재주문 버튼 — 이전 주문과 동일 옵션으로 즉시 결제 진입</li><li>선택지로 정기구독 UI 제공 (배송 주기 선택 → 자동 할인 적용)</li></ul></div>
+      <div class="ac p2"><div class="ac-badge">P2 — 이번 분기 · 인사이트 ③ 유입 채널 격차</div><div class="ac-title">배너 광고 랜딩과 검색 유입 랜딩 분리 설계</div><ul class="ac-items"><li>배너 광고 클릭 후 진입하는 랜딩 페이지와 자연 검색 후 진입하는 상품 상세 페이지가 현재 동일한지 확인</li><li>배너 광고 전용 랜딩 — 광고 소재의 이미지·문구와 동일한 비주얼로 시작, 첫 화면에 구매 CTA</li><li>검색 유입 랜딩 — 상품 사양·비교·리뷰 중심의 정보형 구조 유지</li></ul></div>
+      <div class="ac p3"><div class="ac-badge">P3 — 다음 분기 · 신규 방문자 경험</div><div class="ac-title">처음 온 방문자 상품 발견 경로 개선</div><ul class="ac-items"><li>홈 화면 — "음식물 처리기 / 건조기 / 식기세척기" 제품군 분기 진입점 명확화</li><li>카테고리 필터 — 용량·설치 방식·호환 기기 기준으로 필터 재구성</li><li>첫 구매 혜택(할인·무료배송)을 진입 즉시 눈에 띄는 위치에 고정 노출</li></ul></div>
+      <div class="ac p4"><div class="ac-badge">P4 — 운영 개선 · GA 페이지 타이틀 분석</div><div class="ac-title">반복 CS 문의를 상품 페이지 안에서 해결</div><ul class="ac-items"><li>GA 방문 페이지 상위에 "냄새 문의", "필터 교체", "배송" 관련 문의 페이지 다수 — 상품 상세 내 FAQ 섹션으로 흡수</li><li>FAQ 검색 기능 추가 및 카테고리 탭 구조로 개편 (현재 텍스트 나열 구조)</li></ul></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec"><div class="sec-label">데이터 — 카페24 (04/15–04/21)</div>
+    <div class="kpi-grid" style="margin-bottom:10px;">
+      <div class="kpi"><div class="kpi-label">구매 전환율</div><div class="kpi-value accent-minix">3.2%</div><div class="kpi-delta up">▲ 1.3%p 전기 대비</div></div>
+      <div class="kpi"><div class="kpi-label">최대 이탈 구간</div><div class="kpi-value accent-red sm">상세페이지</div><div class="kpi-delta dn">이탈률 91.1%</div></div>
+      <div class="kpi"><div class="kpi-label">상세페이지 이탈률</div><div class="kpi-value accent-red">91.1%</div><div class="kpi-delta up">▼ 2.3%p 소폭 개선</div></div>
+      <div class="kpi"><div class="kpi-label">주문 이탈률</div><div class="kpi-value accent-amber">10.9%</div><div class="kpi-delta dn">▲ 5.6%p 증가 주의</div></div>
+      <div class="kpi"><div class="kpi-label">구매까지 걸리는 시간</div><div class="kpi-value">2.4일</div><div class="kpi-delta nt">▲ 0.1일 전기 대비</div></div>
+    </div>
+    <div class="row2" style="margin-bottom:10px;">
+      <div class="card">
+        <div class="card-eyebrow">구매 전환 퍼널</div><div class="card-title">단계별 이탈 현황</div><div class="card-hint">카페24 전환 분석 · 전체 채널 · 명 기준</div>
+        <div class="funnel-wrap">
+          <div class="funnel-row"><span class="f-label">방문</span><div class="f-track"><div class="f-bar" style="width:100%;background:var(--bar-light);"><span class="f-num" style="color:var(--blue);">70,726명</span></div></div><span class="f-right">100%</span></div>
+          <div class="funnel-row"><span class="f-label">상세페이지</span><div class="f-track"><div class="f-bar" style="width:56.7%;background:#bfcff9;"><span class="f-num" style="color:var(--blue);">40,112명</span></div></div><span class="f-right">56.7%</span></div>
+          <div class="funnel-row"><span class="f-label">장바구니 추가</span><div class="f-track"><div class="f-bar" style="width:5%;background:var(--bar-mid);"></div></div><span class="f-right" style="color:var(--red);font-weight:700;">3,566↓</span></div>
+          <div class="funnel-row"><span class="f-label">주문서 작성</span><div class="f-track"><div class="f-bar" style="width:3.6%;background:var(--bar-mid);"></div></div><span class="f-right">2,536명</span></div>
+          <div class="funnel-row"><span class="f-label">주문 완료</span><div class="f-track"><div class="f-bar" style="width:3.2%;background:var(--bar-strong);"></div></div><span class="f-right">2,259명</span></div>
+          <div class="funnel-row"><span class="f-label">결제 완료</span><div class="f-track"><div class="f-bar" style="width:3.2%;background:var(--bar-strong);"></div></div><span class="f-right">2,255명</span></div>
+        </div>
+        <div class="notice nd">상세페이지 이탈 91.1% (36,546명) — 전체 퍼널 최대 병목</div>
+        <div class="notice nw">방문자 43.3% (30,614명)는 상세페이지도 안 보고 이탈</div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">고객 구조</div><div class="card-title">방문·구매 신규 vs 재방문</div><div class="card-hint">카페24 고객 비교 · 04/15–04/21</div>
+        <div style="margin-bottom:20px;">
+          <div style="font-size:11px;font-weight:700;color:var(--t4);margin-bottom:10px;letter-spacing:0.04em;text-transform:uppercase;">방문자</div>
+          <div style="display:flex;gap:24px;margin-bottom:8px;">
+            <div><div class="big-n">49,112</div><div class="big-s">첫 방문 · 69.1%</div></div>
+            <div><div class="big-n" style="color:var(--t3);">21,957</div><div class="big-s">재방문 · 30.9%</div></div>
+          </div>
+          <div class="vis-bar"><div style="width:69.1%;background:#2a9d6e;height:100%;"></div><div style="width:30.9%;background:#b8e8d4;height:100%;"></div></div>
+          <div class="vis-legend"><div class="vis-leg"><div class="vis-dot" style="background:#2a9d6e;"></div>첫 방문</div><div class="vis-leg"><div class="vis-dot" style="background:#b8e8d4;"></div>재방문</div></div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--t4);margin-bottom:10px;letter-spacing:0.04em;text-transform:uppercase;">구매자</div>
+          <div style="display:flex;gap:24px;margin-bottom:8px;">
+            <div><div class="big-n">1,939</div><div class="big-s">첫 구매 · 84.6%</div></div>
+            <div><div class="big-n" style="color:var(--t3);">352</div><div class="big-s">재구매 · 15.4%</div></div>
+          </div>
+          <div class="vis-bar"><div style="width:84.6%;background:var(--bar-strong);height:100%;"></div><div style="width:15.4%;background:var(--bar-light);height:100%;"></div></div>
+          <div class="vis-legend"><div class="vis-leg"><div class="vis-dot" style="background:var(--bar-strong);"></div>첫 구매</div><div class="vis-leg"><div class="vis-dot" style="background:var(--bar-light);"></div>재구매</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="card">
+        <div class="card-eyebrow">이탈률 추이</div><div class="card-title">일별 전체 이탈률</div><div class="card-hint">04/15–04/21</div>
+        <div class="trend-row"><span class="t-day">04-15</span><div class="t-track"><div class="t-bar" style="width:95%;background:var(--bar-red);"><span class="t-val" style="color:var(--red);">95%</span></div></div></div>
+        <div class="trend-row"><span class="t-day">04-16</span><div class="t-track"><div class="t-bar" style="width:88%;background:#fce8e7;"><span class="t-val" style="color:var(--red);">88%</span></div></div></div>
+        <div class="trend-row"><span class="t-day">04-17</span><div class="t-track"><div class="t-bar" style="width:96%;background:var(--bar-red);"><span class="t-val" style="color:var(--red);">96%</span></div></div></div>
+        <div class="trend-row"><span class="t-day">04-18</span><div class="t-track"><div class="t-bar" style="width:97%;background:#f9c4c1;"><span class="t-val" style="color:var(--red);font-weight:700;">97%</span></div></div></div>
+        <div class="trend-row"><span class="t-day">04-19</span><div class="t-track"><div class="t-bar" style="width:92%;background:var(--bar-red);"><span class="t-val" style="color:var(--red);">92%</span></div></div></div>
+        <div class="trend-row"><span class="t-day">04-20</span><div class="t-track"><div class="t-bar" style="width:87%;background:#fce8e7;"><span class="t-val" style="color:var(--red);">87%</span></div></div></div>
+        <div class="trend-row"><span class="t-day">04-21</span><div class="t-track"><div class="t-bar" style="width:95%;background:var(--bar-red);"><span class="t-val" style="color:var(--red);">95%</span></div></div></div>
+        <div class="notice nw">04-16, 04-20 이탈 상대적으로 낮음 — 해당 날 캠페인 내용 확인 가치 있음</div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">UTM 분석</div><div class="card-title">채널별 매출 현황</div><div class="card-hint">카페24 UTM 요약 · 04/15–04/21</div>
+        <div class="ch-row"><span class="ch-name"><span class="dot" style="background:var(--minix);"></span>인플루언서</span><div class="ch-r"><span class="ch-sub">매출 43.7%</span><span class="ch-main" style="color:var(--minix);">₩90,764,200</span><span class="badge bo">매출 1위</span></div></div>
+        <div class="ch-row"><span class="ch-name"><span class="dot" style="background:var(--t4);"></span>채널 없음 (미추적)</span><div class="ch-r"><span class="ch-sub">유입 29,991건</span><span class="badge bw">태깅 필요</span></div></div>
+        <div class="ch-row"><span class="ch-name"><span class="dot" style="background:#7F77DD;"></span>Facebook</span><div class="ch-r"><span class="ch-sub">—</span></div></div>
+        <div class="ch-row"><span class="ch-name"><span class="dot" style="background:#1D9E75;"></span>카카오모먼트</span><div class="ch-r"><span class="ch-sub">—</span></div></div>
+        <div class="ch-row"><span class="ch-name"><span class="dot" style="background:#F8BE00;"></span>Kakao</span><div class="ch-r"><span class="ch-sub">전환율</span><span class="ch-main">100%</span><span class="badge bo">전환 1위</span></div></div>
+        <div class="notice nw">유입 2위 '채널 없음' 29,991건 — UTM 태깅 정비 필요</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">데이터 — Google Analytics (03/25–04/21)</div>
+    <div class="row3" style="margin-bottom:10px;">
+      <div class="card">
+        <div class="card-eyebrow">유입 분석</div><div class="card-title">채널별 세션 수</div><div class="card-hint">GA 기본 채널 그룹 · 28일 합계</div>
+        <div class="bar-row"><span class="bar-label">배너 광고</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#ddd8f8;"><span class="bar-val" style="color:#3d2fa0;">153,225</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">미추적</span><div class="bar-track"><div class="bar-fill" style="width:98%;background:var(--bg4);"><span class="bar-val" style="color:var(--t3);">150,371</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">검색(자연)</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--bar-light);"><span class="bar-val" style="color:var(--blue);">62,004</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">직접 접속</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:#b8e8d4;"><span class="bar-val" style="color:var(--green);">45,445</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Cross-network</span><div class="bar-track"><div class="bar-fill" style="width:6%;background:#fcd9aa;"><span class="bar-val" style="color:var(--amber);">9,334</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">유료 SNS</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:#f5c6dd;"></div></div></div>
+        <div class="notice nw">배너 광고 유입 1위지만 이탈률 높음 — 첫 화면 메시지 정합성 확인 필요</div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">행동 분석</div><div class="card-title">주요 이벤트 흐름</div><div class="card-hint">방문→구매 각 단계 발생 횟수</div>
+        <div class="bar-row"><span class="bar-label">페이지 조회</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--bar-light);"><span class="bar-val" style="color:var(--blue);">1,228,715</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">상품 조회</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:#bfcff9;"><span class="bar-val" style="color:var(--blue);">199,876</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">장바구니 조회</span><div class="bar-track"><div class="bar-fill" style="width:0.4%;background:var(--bar-mid);"></div></div></div>
+        <div class="bar-row"><span class="bar-label">결제 시작</span><div class="bar-track"><div class="bar-fill" style="width:0.9%;background:var(--bar-strong);"></div></div></div>
+        <div class="bar-row"><span class="bar-label">구매 완료</span><div class="bar-track"><div class="bar-fill" style="width:0.7%;background:var(--bar-strong);"></div></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:var(--t4);margin-top:8px;"><span>장바구니: 4,883</span><span>결제 시작: 11,492</span></div>
+        <div class="notice nd">장바구니 조회(4,883) &lt; 결제 시작(11,492) — 장바구니 우회 패턴 확인</div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">수익 분석</div><div class="card-title">구매 상품 Top 10</div><div class="card-hint">GA · 03/25–04/21 · 건수 기준</div>
+        <div class="pr-row"><span class="pr-name">더 플렌더 하드 필터 (BASIC/PRO)<span class="pr-tag">소모품</span></span><span class="pr-val">2,133건</span></div>
+        <div class="pr-row"><span class="pr-name">더플렌더 전용 부속품<span class="pr-tag">소모품</span></span><span class="pr-val">1,523건</span></div>
+        <div class="pr-row"><span class="pr-name">더 플렌더 건조통 2L<span class="pr-tag">소모품</span></span><span class="pr-val">882건</span></div>
+        <div class="pr-row"><span class="pr-name">하드필터 리필데이 특가<span class="pr-tag">소모품</span></span><span class="pr-val">792건</span></div>
+        <div class="pr-row"><span class="pr-name">하드 락 필터 (MAX/PLUS)<span class="pr-tag">소모품</span></span><span class="pr-val">701건</span></div>
+        <div class="pr-row"><span class="pr-name">하드 필터 더블기획세트<span class="pr-tag">소모품</span></span><span class="pr-val">448건</span></div>
+        <div class="pr-row"><span class="pr-name">하드 락 필터 정품<span class="pr-tag">소모품</span></span><span class="pr-val">293건</span></div>
+        <div class="pr-row"><span class="pr-name">[올리버쌤] 미니 김치냉장고</span><span class="pr-val">250건</span></div>
+        <div class="pr-row"><span class="pr-name">3중 하드 락 필터 더블세트<span class="pr-tag">소모품</span></span><span class="pr-val">229건</span></div>
+        <div class="pr-row"><span class="pr-name">미니 식기세척기 전용 고체세제<span class="pr-tag">소모품</span></span><span class="pr-val">213건</span></div>
+        <div class="notice ni">Top 7이 전부 소모품 — 재구매 UX 설계 기회</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">검색 유입</div><div class="card-title">검색 유입 키워드</div><div class="card-hint">카페24 유입 분석 · 04/15–04/21</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--t4);margin-bottom:10px;letter-spacing:0.06em;text-transform:uppercase;">매출 높은 검색어 TOP 3</div>
+          <div class="kw-row"><span class="kw-rank">1</span><span class="kw-name">미닉스필터</span><span class="kw-val">₩3,560,263</span></div>
+          <div class="kw-row"><span class="kw-rank">2</span><span class="kw-name">미닉스음식물필터</span><span class="kw-val">₩507,898</span></div>
+          <div class="kw-row"><span class="kw-rank">3</span><span class="kw-name">미닉스음식물처리기필터</span><span class="kw-val">₩492,713</span></div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--t4);margin-bottom:10px;letter-spacing:0.06em;text-transform:uppercase;">유입 많은 검색어 TOP 3</div>
+          <div class="kw-row"><span class="kw-rank">1</span><span class="kw-name">미닉스필터</span><span class="kw-val">906건</span></div>
+          <div class="kw-row"><span class="kw-rank">2</span><span class="kw-name">미닉스</span><span class="kw-val">644건</span></div>
+          <div class="kw-row"><span class="kw-rank">3</span><span class="kw-name">미닉스더플렌더MAX</span><span class="kw-val">435건</span></div>
+        </div>
+      </div>
+      <div class="notice nn">상위 검색어가 모두 브랜드·제품명 — 검색 랜딩 페이지 상품 정보 완성도 점검 필요</div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-label">업로드 기록</div>
+    <div class="card"><div id="minix-history">
+      <table class="history-table">
+        <thead><tr><th>월</th><th>브랜드</th><th>데이터 소스</th><th>업로드 일시</th><th>상태</th></tr></thead>
+        <tbody><tr><td>2026-04</td><td>미닉스</td><td>카페24 + GA</td><td>2026-04-22 14:30</td><td><span class="status-dot" style="background:var(--green);"></span>반영됨</td></tr></tbody>
+      </table>
+    </div></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <div class="modal-title">데이터 업로드</div>
+    <div class="modal-sub">카페24와 GA에서 내보낸 CSV 파일을 업로드하면 해당 월의 대시보드 데이터가 갱신돼요. 월별로 저장되며, <strong style="color:var(--t2);">5월 데이터를 올리면 드롭다운에 2026년 5월이 자동으로 추가</strong>돼요.</div>
+    <div class="modal-field"><label>브랜드</label><select id="uploadBrand"><option value="minix">미닉스 (minix.life)</option><option value="thome">톰 (thome.kr)</option></select></div>
+    <div class="modal-field"><label>데이터 기간 (월)</label><input type="month" id="uploadMonth" value="2026-04"></div>
+    <div class="modal-field"><label>카페24 — 전환 분석 CSV</label><input type="file" accept=".csv" id="file-cafe24-funnel"></div>
+    <div class="modal-field"><label>카페24 — UTM 분석 CSV</label><input type="file" accept=".csv" id="file-cafe24-utm"></div>
+    <div class="modal-field"><label>카페24 — 고객 분석 CSV</label><input type="file" accept=".csv" id="file-cafe24-customer"></div>
+    <div class="modal-field"><label>GA — 보고서 개요 CSV</label><input type="file" accept=".csv" id="file-ga"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">취소</button>
+      <button class="btn btn-primary" onclick="handleUpload()">업로드 & 저장</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let currentBrand = 'thome';
+let currentMonth = '2026-04';
+
+function formatMonth(m) {
+  const [y, mo] = m.split('-');
+  return `${y}년 ${parseInt(mo)}월`;
+}
+
+/* 드롭다운을 항상 localStorage + 기본값으로 동적 생성 */
+function buildMonthDropdown() {
+  const months = new Set(['2026-04','2026-03','2026-02']);
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('dashboard:')) {
+      const parts = k.split(':');
+      if (parts[2]) months.add(parts[2]);
+    }
+  }
+  const sorted = [...months].sort((a, b) => b.localeCompare(a));
+  const sel = document.getElementById('monthSelect');
+  sel.innerHTML = sorted.map(m => `<option value="${m}">${formatMonth(m)}</option>`).join('');
+  sel.value = currentMonth;
+}
+
+function switchBrand(brand) {
+  currentBrand = brand;
+  document.querySelectorAll('.nav-btn').forEach(b => b.className = 'nav-btn');
+  document.querySelector(`.nav-btn[onclick="switchBrand('${brand}')"]`)
+    .classList.add(brand === 'thome' ? 'active-thome' : 'active-minix');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(`page-${brand}`).classList.add('active');
+  loadMonthData(brand, currentMonth);
+}
+
+function switchMonth() {
+  currentMonth = document.getElementById('monthSelect').value;
+  loadMonthData(currentBrand, currentMonth);
+}
+
+function loadMonthData(brand, month) {
+  const key = `dashboard:${brand}:${month}`;
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(key)); } catch(e) {}
+
+  const periodTag = document.getElementById(`${brand}-period-tag`);
+  const statusEl  = document.getElementById(`${brand}-data-status`);
+  const isMinixDefault = (brand === 'minix' && month === '2026-04');
+
+  if (data) {
+    periodTag.textContent = `${formatMonth(month)} · ${data.sources}`;
+    statusEl.textContent  = `실데이터 반영 · ${data.uploadedAt}`;
+    statusEl.className    = 'data-status live';
+    renderKPI(brand, data);
+  } else if (isMinixDefault) {
+    periodTag.textContent = '2026년 4월 · 카페24 7일 + GA 28일';
+    statusEl.textContent  = '실데이터 반영';
+    statusEl.className    = 'data-status live';
+  } else {
+    periodTag.textContent = `${formatMonth(month)} · 데이터 없음`;
+    statusEl.textContent  = '데이터 없음';
+    statusEl.className    = 'data-status empty';
+    resetKPI(brand);
+  }
+  updateHistory(brand);
+}
+
+function renderKPI(brand, d) {
+  const s = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.textContent = v; };
+  s(`${brand}-cvr`,          d.cvr         ? d.cvr + '%'   : '—');
+  s(`${brand}-dropout`,      d.dropoutStage || '—');
+  s(`${brand}-detail-exit`,  d.detailExit  ? d.detailExit + '%' : '—');
+  s(`${brand}-order-exit`,   d.orderExit   ? d.orderExit  + '%' : '—');
+  s(`${brand}-time`,         d.buyTime     ? d.buyTime    + '일'  : '—');
+}
+
+function resetKPI(brand) {
+  ['cvr','dropout','detail-exit','order-exit','time'].forEach(k => {
+    const el = document.getElementById(`${brand}-${k}`); if (el) el.textContent = '—';
+  });
+}
+
+function updateHistory(brand) {
+  const el = document.getElementById(`${brand}-history`);
+  if (!el) return;
+  const rows = brand === 'minix'
+    ? [{ month:'2026-04', brand:'minix', sources:'카페24 + GA', uploadedAt:'2026-04-22 14:30' }]
+    : [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(`dashboard:${brand}:`)) {
+      try { rows.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
+    }
+  }
+  const seen = new Set();
+  const deduped = rows.filter(r => { if (seen.has(r.month)) return false; seen.add(r.month); return true; });
+  deduped.sort((a, b) => b.month.localeCompare(a.month));
+  if (!deduped.length) {
+    el.innerHTML = `<div class="missing-box" style="min-height:56px;"><div class="missing-body">아직 업로드된 데이터가 없어요</div></div>`;
+    return;
+  }
+  el.innerHTML = `<table class="history-table"><thead><tr><th>월</th><th>브랜드</th><th>데이터 소스</th><th>업로드 일시</th><th>상태</th></tr></thead><tbody>${
+    deduped.map(r => `<tr><td>${r.month}</td><td>${r.brand==='minix'?'미닉스':'톰'}</td><td>${r.sources}</td><td>${r.uploadedAt}</td><td><span class="status-dot" style="background:var(--green);"></span>반영됨</td></tr>`).join('')
+  }</tbody></table>`;
+}
+
+function openModal() {
+  document.getElementById('uploadModal').classList.add('open');
+  document.getElementById('uploadBrand').value = currentBrand;
+  document.getElementById('uploadMonth').value = currentMonth;
+}
+function closeModal() { document.getElementById('uploadModal').classList.remove('open'); }
+
+async function handleUpload() {
+  const brand = document.getElementById('uploadBrand').value;
+  const month = document.getElementById('uploadMonth').value;
+  const files = {
+    funnel:   document.getElementById('file-cafe24-funnel').files[0],
+    utm:      document.getElementById('file-cafe24-utm').files[0],
+    customer: document.getElementById('file-cafe24-customer').files[0],
+    ga:       document.getElementById('file-ga').files[0],
+  };
+  if (!Object.values(files).some(Boolean)) { showToast('파일을 하나 이상 선택해 주세요'); return; }
+
+  const sources = [(files.funnel||files.utm||files.customer)?'카페24':null, files.ga?'GA':null].filter(Boolean).join(' + ');
+  const now = new Date();
+  const uploadedAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const record = { brand, month, sources, uploadedAt, cvr:null, dropoutStage:null, detailExit:null, orderExit:null, buyTime:null };
+
+  if (files.funnel) Object.assign(record, parseCafe24(await readFile(files.funnel)));
+
+  try { localStorage.setItem(`dashboard:${brand}:${month}`, JSON.stringify(record)); }
+  catch(e) { showToast('저장 실패 — 스토리지 용량 확인 필요'); return; }
+
+  closeModal();
+  buildMonthDropdown();           /* 드롭다운에 새 월 자동 추가 */
+  document.getElementById('monthSelect').value = month;
+  currentMonth = month;
+  switchBrand(brand);
+  showToast(`${formatMonth(month)} ${brand==='minix'?'미닉스':'톰'} 데이터 저장 완료`);
+}
+
+function readFile(f) {
+  return new Promise((res,rej) => { const r=new FileReader(); r.onload=e=>res(e.target.result); r.onerror=rej; r.readAsText(f,'utf-8'); });
+}
+
+function parseCafe24(text) {
+  const r = {};
+  text.split('\n').forEach(line => {
+    if (/구매.?전환율/.test(line))     { const m=line.match(/(\d+\.?\d*)\s*%/); if(m) r.cvr=parseFloat(m[1]); }
+    if (/상세페이지.+이탈/.test(line)) { const m=line.match(/(\d+\.?\d*)\s*%/g); if(m) r.detailExit=parseFloat(m[m.length-1]); }
+    if (/주문.?이탈/.test(line))       { const m=line.match(/(\d+\.?\d*)\s*%/g); if(m) r.orderExit=parseFloat(m[m.length-1]); }
+    if (/구매까지|구매.?소요/.test(line)) { const m=line.match(/(\d+\.?\d*)/); if(m) r.buyTime=parseFloat(m[1]); }
+  });
+  if (r.detailExit) r.dropoutStage = '상세페이지';
+  return r;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+buildMonthDropdown();
+loadMonthData('thome', currentMonth);
+document.getElementById('uploadModal').addEventListener('click', e => { if (e.target.id==='uploadModal') closeModal(); });
+</script>
+</body>
+</html>
